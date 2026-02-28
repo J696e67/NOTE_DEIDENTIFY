@@ -1,0 +1,100 @@
+[
+  {
+    "id": "edge_01",
+    "description": "Names embedded in narrative",
+    "text": "Patient's daughter Jennifer flew in from Boston to be at bedside.",
+    "expected_phi": ["Jennifer"],
+    "expected_retained": ["Boston"]
+  },
+  {
+    "id": "edge_02",
+    "description": "Provider names (configurable)",
+    "text": "Discussed with Dr. Sarah Chen, attending cardiologist.",
+    "expected_phi_when_provider_on": ["Dr. Sarah Chen"],
+    "expected_retained": ["cardiologist"]
+  },
+  {
+    "id": "edge_03",
+    "description": "Dates retained in limited_dataset",
+    "text": "Patient was admitted on 01/15/2024 and discharged 01/20/2024.",
+    "mode": "limited_dataset",
+    "expected_retained": ["01/15/2024", "01/20/2024"]
+  },
+  {
+    "id": "edge_04",
+    "description": "Age retained in limited_dataset",
+    "text": "92-year-old male presents with chest pain.",
+    "mode": "limited_dataset",
+    "expected_retained": ["92-year-old"]
+  },
+  {
+    "id": "edge_05",
+    "description": "MRN buried in text",
+    "text": "Per records (MRN 1234567), patient has history of diabetes.",
+    "expected_phi": ["MRN 1234567"]
+  },
+  {
+    "id": "edge_06",
+    "description": "Mixed clinical + PHI",
+    "text": "Patient John Smith, DOB 03/15/1950, diagnosed with CHF stage III.",
+    "expected_phi": ["John Smith"],
+    "expected_retained": ["03/15/1950", "CHF stage III"]
+  },
+  {
+    "id": "edge_07",
+    "description": "Email and URL",
+    "text": "Follow up via john.smith@hospital.org or see portal at https://myhealth.hospital.org/patient/12345",
+    "expected_phi": ["john.smith@hospital.org", "https://myhealth.hospital.org/patient/12345"]
+  },
+  {
+    "id": "edge_08",
+    "description": "Medications not touched",
+    "text": "Patient on metoprolol 25mg BID, lisinopril 10mg daily.",
+    "expected_retained": ["metoprolol", "lisinopril", "BID"]
+  },
+  {
+    "id": "edge_09",
+    "description": "Device serial number",
+    "text": "Medtronic pacemaker S/N ABC123456 implanted 2023-06-15.",
+    "expected_phi": ["S/N ABC123456"]
+  },
+  {
+    "id": "edge_10",
+    "description": "Photo reference",
+    "text": "See attached full-face photo from 2024-01-10 showing facial droop.",
+    "expected_phi": ["full-face photo"]
+  },
+  {
+    "id": "edge_11",
+    "description": "Healthix ID (catch-all)",
+    "text": "Patient's Healthix ID H-98765 linked to prior records.",
+    "expected_phi": ["Healthix ID H-98765"]
+  },
+  {
+    "id": "edge_12",
+    "description": "DEA number",
+    "text": "Prescribed by Dr. Smith, DEA# AB1234567.",
+    "expected_phi": ["AB1234567"]
+  },
+  {
+    "id": "edge_13",
+    "description": "Account numbers",
+    "text": "Copay charged to account ending in 4521, invoice #INV-2024-0891.",
+    "expected_phi": ["account ending in 4521", "INV-2024-0891"]
+  },
+  {
+    "id": "edge_14",
+    "description": "Safe Harbor dates to year",
+    "text": "Patient was admitted on 01/15/2024 and discharged 01/20/2024.",
+    "mode": "safe_harbor",
+    "expected_retained": ["2024"],
+    "expected_phi": ["01/15/2024", "01/20/2024"]
+  },
+  {
+    "id": "edge_15",
+    "description": "Safe Harbor age 90+",
+    "text": "92-year-old male presents with chest pain.",
+    "mode": "safe_harbor",
+    "expected_phi": ["92"]
+  }
+]

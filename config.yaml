@@ -1,0 +1,24 @@
+# De-identification mode
+deid_mode: "limited_dataset"    # Options: "safe_harbor" | "limited_dataset"
+
+# MRN patterns (institution-specific)
+mrn_patterns:
+  - '\b\d{7,10}\b'           # Generic 7-10 digit
+  - '\bMRN[:\s]?\d{6,}\b'    # Prefixed
+
+# Whether provider names are treated as PHI (toggle per IRB requirement)
+provider_names_are_phi: true
+
+# Confidence thresholds for review routing
+confidence_thresholds:
+  auto_redact: 0.9            # >= this: auto-redact silently
+  flag_for_qa: 0.7            # >= this but < auto_redact: redact + flag for QA sample
+  human_review: 0.0           # < flag_for_qa: route to human review queue
+
+# Ollama (local LLM) configuration
+ollama:
+  base_url: "http://localhost:11434"
+  model: "llama3.1:8b"          # Switch to llama3.1:70b or medllama2 for production
+  temperature: 0.0
+  num_ctx: 8192                 # Increase for longer notes (max depends on model)
+  timeout: 120                  # Seconds; larger models need more time
